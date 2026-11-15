@@ -190,6 +190,8 @@ Route::get('/guider/reklamation-flyttstadning', [MarketingPageController::class,
 Route::get('/guider/fotodokumentation-byggstadning', [MarketingPageController::class, 'constructionCleaningPhotoGuide'])->name('guides.construction-cleaning-photos');
 Route::get('/guider/fotodokumentation-trappstadning', [MarketingPageController::class, 'stairwellCleaningPhotoGuide'])->name('guides.stairwell-cleaning-photos');
 
+Route::get('/guider/tillaggsarbete-renovering', [MarketingPageController::class, 'renovationAdditionalWorkGuide'])->name('guides.renovation-additional-work');
+
 Route::get('/sitemap.xml', [MarketingPageController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [MarketingPageController::class, 'robots'])->name('robots');
 

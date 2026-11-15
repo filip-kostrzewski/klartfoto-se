@@ -21,6 +21,7 @@ return [
         'cicceorinas' => 'Cicceorinas',
         'optivanta' => 'Optivanta',
         'sweepit' => 'Sweepit',
+        'konsumentverket_blankett' => 'Ändringar och tilläggsarbeten',
     ],
     'home_crumb' => 'Startsida',
     'cleaning_link' => [
@@ -58,6 +59,12 @@ return [
         'title' => 'Trappstädning i BRF: fotorapport till styrelsen',
         'text' => 'Vilka punkter du fotograferar i uppgången, hur avvikelser dokumenteras och hur rapporten delas med styrelsen.',
         'label' => 'Läs guiden om trappstädning i BRF',
+    ],
+    'additional_work_link' => [
+        'kicker' => 'Guide',
+        'title' => 'Tilläggsarbete vid renovering',
+        'text' => 'Hur du fotograferar det du hittar under jobbet och får kundens besked innan du bygger vidare.',
+        'label' => 'Läs guiden om tilläggsarbete vid renovering',
     ],
     'index' => [
         'title' => 'Guider för städföretag och hantverkare | :brand',
@@ -373,6 +380,7 @@ return [
             ['label' => 'Fotodokumentation vid städning med före- och efterbilder', 'route' => 'guides.cleaning-photos'],
             ['label' => 'Fotodokumentation mellan gäster – visa värden att bostaden är klar', 'route' => 'guides.rental-photos'],
             ['label' => 'Fotodokumentation vid byggstädning: före- och efterbilder inför överlämning', 'route' => 'guides.construction-cleaning-photos'],
+            ['label' => 'Tilläggsarbete vid renovering: dokumentera med bild innan du bygger vidare', 'route' => 'guides.renovation-additional-work'],
             ['label' => 'Exempelrapport', 'route' => 'site.sv.report'],
         ],
         'cta_label' => 'Kom igång gratis',
@@ -813,5 +821,103 @@ return [
             ['label' => 'För städföretag', 'route' => 'site.sv.cleaning'],
         ],
         'card' => 'Vilka punkter du fotograferar i uppgången, hur avvikelser dokumenteras med bild och hur rapporten delas med styrelsen.',
+    ],
+
+    'renovation_additional_work' => [
+        'title' => 'Tilläggsarbete vid renovering: dokumentera med bild innan du bygger vidare | :brand',
+        'description' => 'När renoveringen visar mer än offerten: så dokumenterar hantverkaren tilläggsarbete med bild, kommentar och kundens skriftliga besked innan arbetet görs.',
+        'breadcrumb' => 'Tilläggsarbete vid renovering',
+        'eyebrow' => 'Guide',
+        'h1' => 'Tilläggsarbete vid renovering: dokumentera med bild innan du bygger vidare',
+        'byline' => 'Av Klartfoto-teamet',
+        'published_on' => '2026-11-15',
+        'updated_on' => '2026-11-15',
+        'published_label' => 'Publicerad 15 november 2026',
+        'updated_label' => 'Uppdaterad 15 november 2026',
+        'intro' => 'Du river ut en gammal kakelvägg och hittar fuktskadad gips bakom. Du lyfter en golvmatta och ser att undergolvet har gett efter. Offerten täckte inte det, men jobbet går inte att göra klart utan att åtgärda det. Det är här de flesta tvister om slutfakturan börjar: kunden såg aldrig det du såg, och när väggen är stängd finns det inget kvar att visa.',
+        'intro_more' => 'Guiden är skriven för dig som renoverar åt privatpersoner. Den handlar om hur du visar kunden vad du hittat och får ett tydligt besked innan du gör mer än det avtalade. Grunderna i före- och efterbilder finns i :renovation_guide.',
+        'report_image' => [
+            'alt' => 'Exempel på Klartfotos rapportvy med före- och efterbild, kundens namn, adress och datum. Inte ett riktigt kunduppdrag.',
+        ],
+        'sections' => [
+            [
+                'id' => 'law',
+                'title' => 'Vad lagen säger om tilläggsarbete',
+                'paragraphs' => [
+                    'När kunden är konsument gäller :konsumenttjanstlagen. Enligt 8 § ska du underrätta kunden och be om besked om det under arbetet visar sig behövas arbete som hänger ihop med uppdraget och lämpligen görs samtidigt.',
+                    'Når du inte kunden, eller får du inget besked inom rimlig tid, får du bara utföra tilläggsarbetet om priset är obetydligt eller lågt i förhållande till uppdraget, eller om det finns särskilda skäl att anta att kunden vill ha det gjort. I alla andra fall väntar du på besked.',
+                    'Lagen säger inte att beskedet måste vara skriftligt. Men om kunden senare säger att hen aldrig sa ja, är det du som behöver visa vad ni kom överens om.',
+                ],
+            ],
+            [
+                'id' => 'photograph',
+                'title' => 'Fotografera fyndet innan du rör det',
+                'paragraphs' => [
+                    'Ta bilden när du ser problemet, inte när du har börjat åtgärda det. Det kunden behöver förstå är varför arbetet behövs, och det syns bara innan du har rivit vidare.',
+                ],
+                'bullets' => [
+                    ['term' => 'En översiktsbild', 'text' => 'som visar var i rummet det är, så att kunden känner igen platsen.'],
+                    ['term' => 'En närbild', 'text' => 'på själva skadan: fuktfläcken, den ruttna regeln, det spruckna röret.'],
+                    ['term' => 'Något som visar storleken,', 'text' => 'till exempel en tumstock eller ett vattenpass bredvid.'],
+                    ['term' => 'Samma vinkel efteråt,', 'text' => 'när tilläggsarbetet är gjort, så att före och efter går att lägga bredvid varandra.'],
+                ],
+                'paragraphs_after' => [
+                    'Skriv en kort kommentar till bilden med det kunden behöver veta: vad du har hittat, vad du föreslår och varför det bör göras nu. Till exempel ”Fuktskadad gips bakom kakel, ca 1 m². Föreslår att byta skivan innan nytt tätskikt läggs.”',
+                ],
+            ],
+            [
+                'id' => 'answer',
+                'title' => 'Beskedet från kunden ska gå att hitta',
+                'paragraphs' => [
+                    'Bilden visar varför. Beskedet visar att kunden sa ja. Det kan vara ett mejl, ett sms eller Konsumentverkets blankett :konsumentverket_blankett, som hör till Hantverkarformuläret. Blanketten har plats för vad som ska göras, om du har avrått från något, pris (fast eller löpande), om ROT-avdrag ska göras och hur tiden påverkas.',
+                    'Oavsett form är det samma uppgifter som behöver finnas med:',
+                ],
+                'bullets' => [
+                    'Vad tilläggsarbetet omfattar.',
+                    'Vad det kostar, eller hur det debiteras.',
+                    'Hur det påverkar tiden.',
+                    'Kundens svar och datum.',
+                ],
+                'paragraphs_after' => [
+                    'Skicka bilderna tillsammans med frågan. Ett ja på ”kan vi byta skivan?” betyder mer när kunden har sett skivan.',
+                ],
+            ],
+            [
+                'id' => 'together',
+                'title' => 'Håll ihop tilläggsarbetet med resten av jobbet',
+                'paragraphs' => [
+                    'Lägg bilderna i samma dokumentation som resten av uppdraget, under ett eget namn som går att känna igen på fakturan: ”Tilläggsarbete: byte av våtrumsskiva, vägg mot hall”. När slutfakturan går ut kan kunden se varje tillägg med bild och kommentar i stället för en rad med ett belopp.',
+                    'Det hjälper också om kunden har frågor efteråt eller om ett ROT-underlag behöver förklaras. Bilderna visar vad som gjordes och när.',
+                ],
+            ],
+            [
+                'id' => 'klartfoto',
+                'title' => 'Så hjälper Klartfoto vid tilläggsarbete',
+                'paragraphs' => [
+                    'I Klartfoto skapar du ett uppdrag med kundens namn, adress och datum. Bilderna läggs i par, före och efter, under varje plats, och tilläggsarbetet kan få en egen plats med ett namn som matchar fakturan. Till varje par kan du skriva en kommentar som kunden ser och en intern anteckning som bara ni ser.',
+                    'Kunden får en länk till rapporten som öppnas i webbläsaren, utan app eller konto, och rapporten kan laddas ner som PDF från rapportsidan. Klartfoto ersätter inte kundens besked: frågan och svaret skickar du som vanligt via mejl, sms eller blankett. Upplägget syns i :report.',
+                    'Abonnemanget Start kostar 390 kr/mån exkl. moms och Team 790 kr/mån exkl. moms. Du får 14 dagar gratis utan kort.',
+                ],
+            ],
+        ],
+        'checklist_title' => 'Checklista: tilläggsarbete vid renovering',
+        'checklist' => [
+            'Fyndet fotograferat innan du åtgärdar det, med översikt och närbild',
+            'Något i bilden som visar storleken',
+            'Kort kommentar: vad du hittat, vad du föreslår och varför',
+            'Kunden underrättad och tillfrågad innan arbetet görs',
+            'Kundens besked sparat skriftligt med datum',
+            'Pris och tidspåverkan med i beskedet',
+            'Efterbild från samma vinkel när tillägget är klart',
+            'Tilläggsarbetet med samma namn i rapporten och på fakturan',
+        ],
+        'closing' => 'Vill du visa nästa tilläggsarbete med bilder? :register eller :contact.',
+        'related_title' => 'Läs också',
+        'related' => [
+            ['label' => 'Fotodokumentation vid renovering – före- och efterbilder till kunden', 'route' => 'guides.renovation-photos'],
+            ['label' => 'Exempelrapport', 'route' => 'site.sv.report'],
+            ['label' => 'Alla guider', 'route' => 'guides.index'],
+        ],
+        'card' => 'Hur du fotograferar det du hittar under renoveringen, vad konsumenttjänstlagen säger om tilläggsarbete och hur du sparar kundens besked.',
     ],
 ];

@@ -19,6 +19,7 @@ class MarketingPageController extends Controller
      * @var array<string, array{path: string, route: string}>
      */
     private const GUIDES = [
+        'renovation_additional_work' => ['path' => '/guider/tillaggsarbete-renovering', 'route' => 'guides.renovation-additional-work'],
         'stairwell_cleaning_photos' => ['path' => '/guider/fotodokumentation-trappstadning', 'route' => 'guides.stairwell-cleaning-photos'],
         'construction_cleaning_photos' => ['path' => '/guider/fotodokumentation-byggstadning', 'route' => 'guides.construction-cleaning-photos'],
         'move_out_complaints' => ['path' => '/guider/reklamation-flyttstadning', 'route' => 'guides.move-out-complaints'],
@@ -128,6 +129,11 @@ class MarketingPageController extends Controller
     public function stairwellCleaningPhotoGuide(): View
     {
         return $this->guide('stairwell_cleaning_photos');
+    }
+
+    public function renovationAdditionalWorkGuide(): View
+    {
+        return $this->guide('renovation_additional_work');
     }
 
     public function notFound(): Response
@@ -393,6 +399,7 @@ class MarketingPageController extends Controller
             ':imy_home' => $link('https://www.imy.se', 'imy'),
             ':imy' => $link('https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/de-registrerades-rattigheter', 'imy'),
             ':konsumenttjanstlagen' => $externalLink('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/konsumenttjanstlag-1985716_sfs-1985-716/', 'konsumenttjanstlagen'),
+            ':konsumentverket_blankett' => $externalLink('https://publikationer.konsumentverket.se/downloads/andringar-och-tillaggsarbeten/486/view', 'konsumentverket_blankett'),
             ':konsumentverket' => $externalLink('https://www.konsumentverket.se/varor-och-tjanster/problem-med-stadfirma/', 'konsumentverket'),
             ':byggstad' => $externalLink('https://byggstad.nu/byggstadning-i-nyproduktion-krav-ansvar-slutbesiktning/', 'byggstad'),
             ':cicceorinas' => $externalLink('https://cicceorinas.se/byggstad-sa-lamnar-du-arbetsplatsen-ren-och-saker/', 'cicceorinas'),
