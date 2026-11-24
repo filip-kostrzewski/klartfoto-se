@@ -22,6 +22,12 @@ return [
         'optivanta' => 'Optivanta',
         'sweepit' => 'Sweepit',
         'konsumentverket_blankett' => 'Ändringar och tilläggsarbeten',
+        'additional_work_guide' => 'guiden om tilläggsarbete vid renovering',
+        'boverket_utformning' => 'kontrollplanens utformning',
+        'boverket_utformning_source' => 'Boverket – Kontrollplanens utformning',
+        'boverket_innehall' => 'kontrollplanens innehåll',
+        'boverket_innehall_source' => 'Boverket – Kontrollplanens innehåll',
+        'konsumenttjanstlagen_source' => 'Konsumenttjänstlag (1985:716), riksdagen.se',
     ],
     'home_crumb' => 'Startsida',
     'cleaning_link' => [
@@ -65,6 +71,12 @@ return [
         'title' => 'Tilläggsarbete vid renovering',
         'text' => 'Hur du fotograferar det du hittar under jobbet och får kundens besked innan du bygger vidare.',
         'label' => 'Läs guiden om tilläggsarbete vid renovering',
+    ],
+    'construction_photos_link' => [
+        'kicker' => 'Guide',
+        'title' => 'Fotodokumentation i byggprojekt',
+        'text' => 'Dolda arbeten innan de täcks, bilder som komplement till egenkontrollen och ett samlat underlag vid överlämningen.',
+        'label' => 'Läs guiden om fotodokumentation i byggprojekt',
     ],
     'index' => [
         'title' => 'Guider för städföretag och hantverkare | :brand',
@@ -381,6 +393,7 @@ return [
             ['label' => 'Fotodokumentation mellan gäster – visa värden att bostaden är klar', 'route' => 'guides.rental-photos'],
             ['label' => 'Fotodokumentation vid byggstädning: före- och efterbilder inför överlämning', 'route' => 'guides.construction-cleaning-photos'],
             ['label' => 'Tilläggsarbete vid renovering: dokumentera med bild innan du bygger vidare', 'route' => 'guides.renovation-additional-work'],
+            ['label' => 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning', 'route' => 'guides.construction-photos'],
             ['label' => 'Exempelrapport', 'route' => 'site.sv.report'],
         ],
         'cta_label' => 'Kom igång gratis',
@@ -915,9 +928,158 @@ return [
         'related_title' => 'Läs också',
         'related' => [
             ['label' => 'Fotodokumentation vid renovering – före- och efterbilder till kunden', 'route' => 'guides.renovation-photos'],
+            ['label' => 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning', 'route' => 'guides.construction-photos'],
             ['label' => 'Exempelrapport', 'route' => 'site.sv.report'],
             ['label' => 'Alla guider', 'route' => 'guides.index'],
         ],
         'card' => 'Hur du fotograferar det du hittar under renoveringen, vad konsumenttjänstlagen säger om tilläggsarbete och hur du sparar kundens besked.',
+    ],
+
+    'construction_photos' => [
+        'title' => 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning | :brand',
+        'description' => 'Så fotodokumenterar byggföretag och hantverkare ett byggprojekt: dolda arbeten innan de täcks, bilder som komplement till egenkontroll och kontrollplan, överlämning och underlag vid tvist.',
+        'breadcrumb' => 'Fotodokumentation i byggprojekt',
+        'eyebrow' => 'Guide',
+        'h1' => 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning',
+        'byline' => 'Av Klartfoto-teamet',
+        'published_on' => '2026-11-24',
+        'updated_on' => '2026-11-24',
+        'published_label' => 'Publicerad 24 november 2026',
+        'updated_label' => 'Uppdaterad 24 november 2026',
+        'intro' => 'I ett byggprojekt försvinner det mesta av arbetet bakom nästa lager. Grunden gjuts över, reglarna kläs in, rör och el göms bakom skivor och tätskiktet hamnar under plattorna. När projektet lämnas över ser beställaren ytan. Det du har gjort under den finns kvar bara om någon fotograferade det i rätt ögonblick.',
+        'intro_more' => 'Guiden är skriven för byggföretag, hantverkare och renoveringsfirmor som vill ha ordning på bilderna genom hela projektet, från första besöket till överlämningen. Den handlar om när bilderna ska tas, hur de hänger ihop med egenkontroll och kontrollplan och hur du sparar dem så att de går att använda om det blir en tvist. Grunderna i före- och efterbilder till en privatkund finns i :renovation_guide.',
+        'report_image' => [
+            'alt' => 'Exempel på Klartfotos rapportvy med före- och efterbild, beställarens namn, adress och datum. Inte ett riktigt kunduppdrag.',
+        ],
+        'sections' => [
+            [
+                'id' => 'plan',
+                'title' => 'Planera bilderna efter projektets moment',
+                'paragraphs' => [
+                    'Bestäm innan projektet startar vilka moment som ska fotograferas. Det är lättare att ta bilden när den står på en lista än att komma ihåg den mitt i jobbet.',
+                ],
+                'bullets' => [
+                    ['term' => 'Utgångsläget.', 'text' => 'Hur platsen ser ut innan ni börjar, inklusive skador och sådant som ska vara kvar.'],
+                    ['term' => 'Varje moment som täcks.', 'text' => 'Grund, stomme, installationer, isolering, fuktspärr och tätskikt.'],
+                    ['term' => 'Leveranser.', 'text' => 'Material som kommer till arbetsplatsen, med etikett eller märkning synlig.'],
+                    ['term' => 'Avvikelser.', 'text' => 'Det som inte blev som planerat, och hur det rättades.'],
+                    ['term' => 'Färdigt resultat.', 'text' => 'Samma platser som i utgångsläget, från ungefär samma vinkel.'],
+                ],
+                'paragraphs_after' => [
+                    'Om projektet har en kontrollplan är den en bra utgångspunkt: varje kontrollpunkt som ska göras innan något döljs är också ett tillfälle att ta en bild.',
+                ],
+            ],
+            [
+                'id' => 'hidden',
+                'title' => 'Dolda arbeten: fotografera innan nästa lager',
+                'paragraphs' => [
+                    'Boverket påpekar i sin vägledning om :boverket_utformning att vissa kontroller måste göras vid ett visst tillfälle i byggprocessen, för att slippa förstörande ingrepp om kontrollen skulle göras senare. Samma sak gäller bilderna. När skivan sitter uppe går det inte att fotografera det som finns bakom den.',
+                    'Ta bilderna precis innan arbetet täcks, till exempel:',
+                ],
+                'bullets' => [
+                    'armering och ingjutningsdetaljer innan gjutning',
+                    'reglar, infästningar och isolering innan väggen eller taket kläs in',
+                    'rör- och elinstallationer innan schakt och väggar stängs',
+                    'fuktspärr och tätskikt innan golv eller plattor läggs',
+                    'genomföringar och anslutningar, till exempel vid golvbrunn eller tak',
+                ],
+                'paragraphs_after' => [
+                    'Ta en översiktsbild som visar var i byggnaden det är och en närbild på själva detaljen. Ha gärna något i bild som visar storlek, som en tumstock eller ett måttband.',
+                ],
+            ],
+            [
+                'id' => 'selfcheck',
+                'title' => 'Bilder som komplement till egenkontrollen',
+                'paragraphs' => [
+                    'Enligt Boverkets sida om :boverket_innehall ska kontrollerna i en kontrollplan dokumenteras, och foton nämns som ett exempel på dokumentation, tillsammans med till exempel besiktningsprotokoll och mätningsprotokoll. Dokumentationen ska styrkas med en underskrift av den som har kontrollerat att kraven är uppfyllda.',
+                    'Boverket beskriver fotodokumentation som i första hand ett komplement till bestyrkandet i kontrollplanen. Bilden ersätter alltså inte signaturen. Den visar hur det såg ut när kontrollen gjordes.',
+                    'Boverket skiljer också på byggherrens dokumenterade egenkontroll enligt plan- och bygglagen och utförarens egna egenkontroller. Vilka kontroller och vilken dokumentation som krävs i ditt projekt framgår av kontrollplanen och ert avtal. Bilderna kan stödja båda.',
+                ],
+            ],
+            [
+                'id' => 'label',
+                'title' => 'Märk bilderna så att de går att hitta',
+                'paragraphs' => [
+                    'En bild som ingen kan koppla till rätt plats är svår att använda efteråt. Skriv till varje bild eller grupp av bilder:',
+                ],
+                'bullets' => [
+                    'projekt och adress, med lägenhet, våning eller rum när det behövs',
+                    'datum',
+                    'vilket moment eller vilken kontrollpunkt bilden hör till, med samma namn som i kontrollplanen eller egenkontrollen',
+                    'kort vad bilden visar, till exempel ”Tätskikt badrum lgh 1102, före plattsättning”',
+                ],
+                'paragraphs_after' => [
+                    'Skriv datum och plats i dokumentationen, inte bara i bildfilen. Många appar tar bort bildens metadata när bilden skickas vidare.',
+                ],
+            ],
+            [
+                'id' => 'deviations',
+                'title' => 'Avvikelser: fel, åtgärd och ny bild',
+                'paragraphs' => [
+                    'När något inte blir som planerat är bilderna extra viktiga. Fotografera avvikelsen när du upptäcker den, skriv vad som var fel och vad som gjordes, och ta en ny bild från samma vinkel när det är åtgärdat.',
+                    'Är avvikelsen ett arbete utanför det avtalade ska beställaren få veta det innan du gör det. Hur du hanterar det beskrivs i :additional_work_guide.',
+                ],
+            ],
+            [
+                'id' => 'handover',
+                'title' => 'Överlämning: ett samlat underlag till beställaren',
+                'paragraphs' => [
+                    'Vid överlämningen ska beställaren kunna se vad som har gjorts, även det som inte längre syns. Lösa bilder i en chatt räcker sällan. Samla bilderna per moment eller plats, i den ordning arbetet gjordes, med datum och en kort förklaring.',
+                    'Innan du lämnar över:',
+                ],
+                'ordered' => [
+                    'Kontrollera att varje dolt moment har minst en bild innan det täcktes.',
+                    'Ta bort dubbletter och suddiga bilder.',
+                    'Se till att avvikelser har både före- och efterbild.',
+                    'Kontrollera att adress, datum och namn på momenten stämmer med kontrollplanen eller egenkontrollen.',
+                ],
+            ],
+            [
+                'id' => 'keep',
+                'title' => 'Spara bilderna länge',
+                'paragraphs' => [
+                    'Frågor om ett bygge kan komma långt efter att projektet är klart. När beställaren är konsument gäller :konsumenttjanstlagen. Enligt 4 § ska arbetet utföras fackmässigt. Enligt 17 § ska kunden reklamera inom skälig tid efter att felet märkts, men vid arbete på byggnader får reklamation ske upp till tio år efter att uppdraget avslutades, om inte en garanti säger något annat.',
+                    'Då är det bilderna från innan väggen stängdes som kan visa hur arbetet faktiskt utfördes. Spara dem samlade per projekt, inte bara i en telefon som kan bytas eller tappas bort. När beställaren är ett företag eller en bostadsrättsförening gäller i stället det som står i ert avtal. Läs det, och spara bilderna minst lika länge som ansvaret där gäller. Det här är praktiska råd, inte juridisk rådgivning.',
+                ],
+            ],
+            [
+                'id' => 'klartfoto',
+                'title' => 'Så hjälper Klartfoto i byggprojekt',
+                'paragraphs' => [
+                    'I Klartfoto skapar du ett uppdrag med beställarens namn, adress och datum. Bilderna läggs i par, före och efter, under varje plats, och platserna kan heta som momenten i projektet, till exempel ”Badrum lgh 1102, tätskikt”. Till varje par kan du skriva en kommentar som beställaren ser och en intern anteckning som bara ni ser.',
+                    'Beställaren får en länk till rapporten som öppnas i webbläsaren, utan app eller konto, och rapporten kan laddas ner som PDF. Klartfoto ersätter inte kontrollplanen eller signaturen på kontrollpunkterna: de sköter du som vanligt. Upplägget syns i :report.',
+                    'Abonnemanget Start kostar 390 kr/mån exkl. moms för en användare och Team 790 kr/mån exkl. moms för upp till tio användare med företagets logotyp i rapporten. Du får 14 dagar gratis utan kort.',
+                ],
+            ],
+        ],
+        'checklist_title' => 'Checklista: fotodokumentation i byggprojekt',
+        'checklist' => [
+            'Lista över moment som ska fotograferas, gärna utifrån kontrollplanen',
+            'Utgångsläget fotograferat innan arbetet börjar',
+            'Varje dolt moment fotograferat innan det täcks, med översikt och närbild',
+            'Något i bild som visar storlek där det behövs',
+            'Projekt, plats, datum och moment skrivna till bilderna',
+            'Avvikelser med bild, åtgärd och ny bild från samma vinkel',
+            'Bilderna samlade per moment till överlämningen',
+            'Signatur och protokoll enligt kontrollplanen, med bilderna som komplement',
+            'Bilderna sparade per projekt, inte bara i telefonen',
+        ],
+        'closing' => 'Vill du samla bilderna från nästa projekt i en rapport? :register eller :contact.',
+        'sources' => [
+            'title' => 'Källor',
+            'items' => [
+                ':boverket_utformning_source',
+                ':boverket_innehall_source',
+                ':konsumenttjanstlagen_source',
+            ],
+        ],
+        'related_title' => 'Läs också',
+        'related' => [
+            ['label' => 'Fotodokumentation vid renovering – före- och efterbilder till kunden', 'route' => 'guides.renovation-photos'],
+            ['label' => 'Tilläggsarbete vid renovering: dokumentera med bild innan du bygger vidare', 'route' => 'guides.renovation-additional-work'],
+            ['label' => 'Exempelrapport', 'route' => 'site.sv.report'],
+            ['label' => 'Alla guider', 'route' => 'guides.index'],
+        ],
+        'card' => 'Hur du fotograferar dolda arbeten innan de täcks, använder bilderna som komplement till egenkontroll och kontrollplan och samlar ett underlag till överlämningen.',
     ],
 ];

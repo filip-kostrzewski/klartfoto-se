@@ -19,6 +19,7 @@ class MarketingPageController extends Controller
      * @var array<string, array{path: string, route: string}>
      */
     private const GUIDES = [
+        'construction_photos' => ['path' => '/guider/fotodokumentation-bygg', 'route' => 'guides.construction-photos'],
         'renovation_additional_work' => ['path' => '/guider/tillaggsarbete-renovering', 'route' => 'guides.renovation-additional-work'],
         'stairwell_cleaning_photos' => ['path' => '/guider/fotodokumentation-trappstadning', 'route' => 'guides.stairwell-cleaning-photos'],
         'construction_cleaning_photos' => ['path' => '/guider/fotodokumentation-byggstadning', 'route' => 'guides.construction-cleaning-photos'],
@@ -134,6 +135,11 @@ class MarketingPageController extends Controller
     public function renovationAdditionalWorkGuide(): View
     {
         return $this->guide('renovation_additional_work');
+    }
+
+    public function constructionPhotoGuide(): View
+    {
+        return $this->guide('construction_photos');
     }
 
     public function notFound(): Response
@@ -307,6 +313,10 @@ class MarketingPageController extends Controller
             }
         }
 
+        if (isset($content['sources']['items']) && is_array($content['sources']['items'])) {
+            $content['sources']['items'] = array_map(fn ($source): string => $this->withInlineLinks((string) $source), $content['sources']['items']);
+        }
+
         if (isset($content['sections']) && is_array($content['sections'])) {
             foreach ($content['sections'] as $index => $section) {
                 if (! is_array($section)) {
@@ -399,6 +409,12 @@ class MarketingPageController extends Controller
             ':imy_home' => $link('https://www.imy.se', 'imy'),
             ':imy' => $link('https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/de-registrerades-rattigheter', 'imy'),
             ':konsumenttjanstlagen' => $externalLink('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/konsumenttjanstlag-1985716_sfs-1985-716/', 'konsumenttjanstlagen'),
+            ':additional_work_guide' => $link(route('guides.renovation-additional-work', absolute: false), 'additional_work_guide'),
+            ':boverket_utformning_source' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-utformning/', 'boverket_utformning_source'),
+            ':boverket_utformning' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-utformning/', 'boverket_utformning'),
+            ':boverket_innehall_source' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-innehall/', 'boverket_innehall_source'),
+            ':boverket_innehall' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-innehall/', 'boverket_innehall'),
+            ':konsumenttjanstlagen_source' => $externalLink('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/konsumenttjanstlag-1985716_sfs-1985-716/', 'konsumenttjanstlagen_source'),
             ':konsumentverket_blankett' => $externalLink('https://publikationer.konsumentverket.se/downloads/andringar-och-tillaggsarbeten/486/view', 'konsumentverket_blankett'),
             ':konsumentverket' => $externalLink('https://www.konsumentverket.se/varor-och-tjanster/problem-med-stadfirma/', 'konsumentverket'),
             ':byggstad' => $externalLink('https://byggstad.nu/byggstadning-i-nyproduktion-krav-ansvar-slutbesiktning/', 'byggstad'),

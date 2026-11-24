@@ -112,6 +112,10 @@
                     </section>
                 @endif
 
+                @if (! empty($page['sources']['items']))
+                    <p class="guide-sources"><strong>{{ $page['sources']['title'] }}:</strong> {!! implode('; ', $page['sources']['items']) !!}.</p>
+                @endif
+
                 @if (! empty($page['faqs']))
                     <section class="guide-faq" id="guide-faq" aria-labelledby="guide-faq-title">
                         <h2 id="guide-faq-title">{{ $page['faq_title'] }}</h2>

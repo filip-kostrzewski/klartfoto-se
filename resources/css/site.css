@@ -10110,6 +10110,13 @@ html {
     font-weight: 700;
 }
 
+.guide-sources {
+    margin-top: 1.6em;
+    color: #5b625a;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
 .guide-faq,
 .guide-related {
     margin-top: 2.4em;
