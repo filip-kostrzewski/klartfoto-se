@@ -23,6 +23,7 @@ return [
         'sweepit' => 'Sweepit',
         'konsumentverket_blankett' => 'Ändringar och tilläggsarbeten',
         'additional_work_guide' => 'guiden om tilläggsarbete vid renovering',
+        'construction_photos_guide' => 'fotodokumentation i byggprojekt',
         'boverket_utformning' => 'kontrollplanens utformning',
         'boverket_utformning_source' => 'Boverket – Kontrollplanens utformning',
         'boverket_innehall' => 'kontrollplanens innehåll',
@@ -74,7 +75,7 @@ return [
     ],
     'construction_photos_link' => [
         'kicker' => 'Guide',
-        'title' => 'Fotodokumentation i byggprojekt',
+        'title' => 'Fotodokumentation bygg: från dolda arbeten till överlämning',
         'text' => 'Dolda arbeten innan de täcks, bilder som komplement till egenkontrollen och ett samlat underlag vid överlämningen.',
         'label' => 'Läs guiden om fotodokumentation i byggprojekt',
     ],
@@ -316,6 +317,7 @@ return [
                 ],
                 'paragraphs_after' => [
                     'Arbetar du enligt branschregler för våtrum, till exempel :gvk eller :sakervatten, har de egna krav på hur arbetet ska kontrolleras och dokumenteras. Följ dem. Dina egna bilder är ett komplement, inte en ersättning.',
+                    'Är jobbet ett större bygge med kontrollplan finns mer om dolda arbeten, egenkontroll och överlämning i guiden om :construction_photos_guide.',
                 ],
             ],
             [
@@ -638,7 +640,7 @@ return [
         'published_label' => 'Publicerad 7 november 2026',
         'updated_label' => 'Uppdaterad 7 november 2026',
         'intro' => 'Efter en renovering eller nyproduktion är det ofta städningen som avgör om lokalen eller bostaden känns klar att lämna över. Beställaren, besiktningsmannen eller nästa hantverkare ser resultatet utan att ha sett hur det såg ut när du kom. Då räcker det sällan med att säga att det är städat — de vill se samma yta före och efter.',
-        'intro_more' => 'Guiden är skriven för dig som gör byggstäd, slutstäd efter hantverkare eller städ inför överlämning efter renovering. Den handlar om hur du fotograferar och delar resultatet, inte om hur du städar. Grunderna för städfotografering i hem och kontor finns i :cleaning_guide. För renoveringsjobb där hantverkaren dokumenterar egna moment finns :renovation_guide.',
+        'intro_more' => 'Guiden är skriven för dig som gör byggstäd, slutstäd efter hantverkare eller städ inför överlämning efter renovering. Den handlar om hur du fotograferar och delar resultatet, inte om hur du städar. Grunderna för städfotografering i hem och kontor finns i :cleaning_guide. För renoveringsjobb där hantverkaren dokumenterar egna moment finns :renovation_guide. Hur byggföretaget dokumenterar själva bygget beskrivs i guiden om :construction_photos_guide.',
         'report_image' => [
             'alt' => 'Exempel på Klartfotos rapportvy med före- och efterbild, kundens namn, adress och datum. Inte ett riktigt kunduppdrag.',
         ],
@@ -936,16 +938,16 @@ return [
     ],
 
     'construction_photos' => [
-        'title' => 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning | :brand',
-        'description' => 'Så fotodokumenterar byggföretag och hantverkare ett byggprojekt: dolda arbeten innan de täcks, bilder som komplement till egenkontroll och kontrollplan, överlämning och underlag vid tvist.',
+        'title' => 'Fotodokumentation bygg: dolda arbeten och egenkontroll | :brand',
+        'description' => 'Fotodokumentation på byggarbetsplatsen: vilka moment du fotograferar innan de täcks, hur bilderna stöder egenkontrollen och vad du lämnar över.',
         'breadcrumb' => 'Fotodokumentation i byggprojekt',
         'eyebrow' => 'Guide',
         'h1' => 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning',
         'byline' => 'Av Klartfoto-teamet',
         'published_on' => '2026-11-24',
-        'updated_on' => '2026-11-24',
+        'updated_on' => '2026-12-08',
         'published_label' => 'Publicerad 24 november 2026',
-        'updated_label' => 'Uppdaterad 24 november 2026',
+        'updated_label' => 'Uppdaterad 8 december 2026',
         'intro' => 'I ett byggprojekt försvinner det mesta av arbetet bakom nästa lager. Grunden gjuts över, reglarna kläs in, rör och el göms bakom skivor och tätskiktet hamnar under plattorna. När projektet lämnas över ser beställaren ytan. Det du har gjort under den finns kvar bara om någon fotograferade det i rätt ögonblick.',
         'intro_more' => 'Guiden är skriven för byggföretag, hantverkare och renoveringsfirmor som vill ha ordning på bilderna genom hela projektet, från första besöket till överlämningen. Den handlar om när bilderna ska tas, hur de hänger ihop med egenkontroll och kontrollplan och hur du sparar dem så att de går att använda om det blir en tvist. Grunderna i före- och efterbilder till en privatkund finns i :renovation_guide.',
         'report_image' => [
@@ -1009,7 +1011,7 @@ return [
                     'kort vad bilden visar, till exempel ”Tätskikt badrum lgh 1102, före plattsättning”',
                 ],
                 'paragraphs_after' => [
-                    'Skriv datum och plats i dokumentationen, inte bara i bildfilen. Många appar tar bort bildens metadata när bilden skickas vidare.',
+                    'Varje bild ska visa när och var på byggarbetsplatsen den togs: datum, gärna klockslag, och vilket hus, våning eller rum det gäller. Då går den att koppla till rätt moment även om samma ställe fotograferas flera gånger. Skriv det i dokumentationen, inte bara i bildfilen. Många appar tar bort bildens metadata när bilden skickas vidare.',
                 ],
             ],
             [
@@ -1080,6 +1082,8 @@ return [
             ['label' => 'Exempelrapport', 'route' => 'site.sv.report'],
             ['label' => 'Alla guider', 'route' => 'guides.index'],
         ],
+        'intro_cta' => true,
+        'cta_label' => 'Kom igång gratis',
         'card' => 'Hur du fotograferar dolda arbeten innan de täcks, använder bilderna som komplement till egenkontroll och kontrollplan och samlar ett underlag till överlämningen.',
     ],
 ];

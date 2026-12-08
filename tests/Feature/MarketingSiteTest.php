@@ -505,7 +505,7 @@ class MarketingSiteTest extends TestCase
         $this->assertStringContainsString('<loc>https://klartfoto.example/guider/fotodokumentation-byggstadning</loc><lastmod>2026-11-07</lastmod>', $xml);
         $this->assertStringContainsString('<loc>https://klartfoto.example/guider/fotodokumentation-trappstadning</loc><lastmod>2026-11-11</lastmod>', $xml);
         $this->assertStringContainsString('<loc>https://klartfoto.example/guider/tillaggsarbete-renovering</loc><lastmod>2026-11-15</lastmod>', $xml);
-        $this->assertStringContainsString('<loc>https://klartfoto.example/guider/fotodokumentation-bygg</loc><lastmod>2026-11-24</lastmod>', $xml);
+        $this->assertStringContainsString('<loc>https://klartfoto.example/guider/fotodokumentation-bygg</loc><lastmod>2026-12-08</lastmod>', $xml);
         $this->assertDoesNotMatchRegularExpression('#<loc>(?!https://)#', $xml);
 
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: https://klartfoto.example/sitemap.xml', false);
@@ -549,8 +549,8 @@ class MarketingSiteTest extends TestCase
         $this->assertStringContainsString('<loc>https://klartfoto.se/guider/fotodokumentation-byggstadning</loc><lastmod>2026-11-07</lastmod>', $sitemap);
         $this->assertStringContainsString('<loc>https://klartfoto.se/guider/fotodokumentation-trappstadning</loc><lastmod>2026-11-11</lastmod>', $sitemap);
         $this->assertStringContainsString('<loc>https://klartfoto.se/guider/tillaggsarbete-renovering</loc><lastmod>2026-11-15</lastmod>', $sitemap);
-        $this->assertStringContainsString('<loc>https://klartfoto.se/guider/fotodokumentation-bygg</loc><lastmod>2026-11-24</lastmod>', $sitemap);
-        $this->assertStringContainsString('<loc>https://klartfoto.se/guider</loc><lastmod>2026-11-24</lastmod>', $sitemap);
+        $this->assertStringContainsString('<loc>https://klartfoto.se/guider/fotodokumentation-bygg</loc><lastmod>2026-12-08</lastmod>', $sitemap);
+        $this->assertStringContainsString('<loc>https://klartfoto.se/guider</loc><lastmod>2026-12-08</lastmod>', $sitemap);
         $this->assertStringNotContainsString('klartfoto.test', $sitemap);
     }
 
@@ -1158,8 +1158,9 @@ class MarketingSiteTest extends TestCase
         $schema = $this->structuredData($html);
         $types = array_column($schema['@graph'], '@type');
         $article = collect($schema['@graph'])->firstWhere('@type', 'Article');
-        $title = 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning';
-        $description = 'Så fotodokumenterar byggföretag och hantverkare ett byggprojekt: dolda arbeten innan de täcks, bilder som komplement till egenkontroll och kontrollplan, överlämning och underlag vid tvist.';
+        $title = 'Fotodokumentation bygg: dolda arbeten och egenkontroll';
+        $heading = 'Fotodokumentation i byggprojekt: dolda arbeten, egenkontroll och överlämning';
+        $description = 'Fotodokumentation på byggarbetsplatsen: vilka moment du fotograferar innan de täcks, hur bilderna stöder egenkontrollen och vad du lämnar över.';
         $boverketDesign = 'https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-utformning/';
         $boverketContent = 'https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-innehall/';
         $law = 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/konsumenttjanstlag-1985716_sfs-1985-716/';
@@ -1167,19 +1168,23 @@ class MarketingSiteTest extends TestCase
         $this->assertNotFalse($h1);
         $this->assertSame(1, $h1->length);
         $this->assertInstanceOf(DOMElement::class, $h1->item(0));
-        $this->assertSame($title, trim($h1->item(0)->textContent ?? ''));
+        $this->assertSame($heading, trim($h1->item(0)->textContent ?? ''));
+        $this->assertStringContainsString('Fotodokumentation', $heading);
         $this->assertStringContainsString('<title>'.$title.' | Klartfoto</title>', $html);
+        $this->assertGreaterThanOrEqual(140, mb_strlen($description));
+        $this->assertLessThanOrEqual(160, mb_strlen($description));
         $this->assertStringContainsString('name="description" content="'.$description.'"', $html);
         $this->assertStringContainsString('rel="canonical" href="https://klartfoto.se/guider/fotodokumentation-bygg"', $html);
         $this->assertStringContainsString('property="og:type" content="article"', $html);
         $this->assertStringContainsString('property="article:published_time" content="2026-11-24"', $html);
         $this->assertStringContainsString('<time datetime="2026-11-24">Publicerad 24 november 2026</time>', $html);
+        $this->assertStringContainsString('<time datetime="2026-12-08">Uppdaterad 8 december 2026</time>', $html);
         $this->assertStringContainsString('name="robots" content="index,follow,max-image-preview:large"', $html);
         $this->assertContains('Article', $types);
         $this->assertContains('BreadcrumbList', $types);
         $this->assertNotContains('FAQPage', $types);
         $this->assertIsArray($article);
-        $this->assertSame('2026-11-24', $article['dateModified']);
+        $this->assertSame('2026-12-08', $article['dateModified']);
 
         $articleNode = $xpath->query('//article[contains(concat(" ", normalize-space(@class), " "), " guide-article ")]')->item(0);
         $this->assertInstanceOf(DOMElement::class, $articleNode);
@@ -1202,6 +1207,13 @@ class MarketingSiteTest extends TestCase
         $this->assertStringContainsString('<a href="/kontakt">kontakta oss</a>', $articleHtml);
         $this->assertStringContainsString('<ol class="guide-ordered">', $articleHtml);
         $this->assertStringContainsString('Checklista: fotodokumentation i byggprojekt', $articleText);
+        $this->assertStringContainsString('<p class="guide-inline-cta guide-intro-cta">', $articleHtml);
+        $this->assertStringContainsString('<a class="button button-lime" href="/register">Kom igång gratis</a>', $articleHtml);
+        $this->assertLessThan(
+            strpos($articleHtml, '<h2'),
+            strpos($articleHtml, 'guide-intro-cta'),
+        );
+        $this->assertStringContainsString('datum, gärna klockslag', $articleText);
         $this->assertStringContainsString('Källor:', $articleText);
         $this->assertLessThan(
             strpos($articleHtml, 'class="guide-sources"'),
@@ -1213,10 +1225,17 @@ class MarketingSiteTest extends TestCase
         $this->assertStringNotContainsString('guide-faq', $articleHtml);
         $this->assertInternalLinksOmitTheExternalMark($html);
 
+        $this->assertStringNotContainsString('AI-', $html);
+
         $this->get('/guider/fotodokumentation-renovering')->assertOk()
-            ->assertSee('<a href="/guider/fotodokumentation-bygg">'.$title.'</a>', false);
+            ->assertSee('<a href="/guider/fotodokumentation-bygg">'.$heading.'</a>', false)
+            ->assertSee('<a href="/guider/fotodokumentation-bygg">fotodokumentation i byggprojekt</a>', false)
+            ->assertDontSee('AI-', false);
+        $this->get('/guider/fotodokumentation-byggstadning')->assertOk()
+            ->assertSee('<a href="/guider/fotodokumentation-bygg">fotodokumentation i byggprojekt</a>', false)
+            ->assertDontSee('AI-', false);
         $this->get('/guider/tillaggsarbete-renovering')->assertOk()
-            ->assertSee('<a href="/guider/fotodokumentation-bygg">'.$title.'</a>', false);
+            ->assertSee('<a href="/guider/fotodokumentation-bygg">'.$heading.'</a>', false);
         $this->get('/guider/fotodokumentation-trappstadning')->assertOk()->assertDontSee('guide-sources', false);
     }
 
@@ -1334,6 +1353,8 @@ class MarketingSiteTest extends TestCase
             ->assertSee('<a class="text-link" href="/guider/fotodokumentation-renovering">Läs guiden om fotodokumentation vid renovering</a>', false)
             ->assertSee('<a class="text-link" href="/guider/tillaggsarbete-renovering">Läs guiden om tilläggsarbete vid renovering</a>', false)
             ->assertSee('<a class="text-link" href="/guider/fotodokumentation-bygg">Läs guiden om fotodokumentation i byggprojekt</a>', false)
+            ->assertSee('Fotodokumentation bygg: från dolda arbeten till överlämning', false)
+            ->assertDontSee('AI-', false)
             ->assertDontSee('href="/guider/fotodokumentation-stadning"', false);
 
         $this->get('/for-stadforetag')->assertOk()->assertDontSee('href="/guider/fotodokumentation-renovering"', false);

@@ -9136,6 +9136,10 @@ html {
     margin: 1.6em 0 0;
 }
 
+.guide-intro-cta {
+    margin: 0 0 1.6em;
+}
+
 .guide-steps {
     width: 100%;
     margin-top: 1em;

@@ -410,6 +410,7 @@ class MarketingPageController extends Controller
             ':imy' => $link('https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/de-registrerades-rattigheter', 'imy'),
             ':konsumenttjanstlagen' => $externalLink('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/konsumenttjanstlag-1985716_sfs-1985-716/', 'konsumenttjanstlagen'),
             ':additional_work_guide' => $link(route('guides.renovation-additional-work', absolute: false), 'additional_work_guide'),
+            ':construction_photos_guide' => $link(route('guides.construction-photos', absolute: false), 'construction_photos_guide'),
             ':boverket_utformning_source' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-utformning/', 'boverket_utformning_source'),
             ':boverket_utformning' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-utformning/', 'boverket_utformning'),
             ':boverket_innehall_source' => $externalLink('https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/byggprocessen/kontrollplan/kontrollplanens-innehall/', 'boverket_innehall_source'),

@@ -27,6 +27,11 @@
 
         <div class="guide-body section-pad">
             <div class="guide-body-inner">
+                @if (! empty($page['intro_cta']))
+                    <p class="guide-inline-cta guide-intro-cta">
+                        <a class="button button-lime" href="{{ route('register', absolute: false) }}">{{ $page['cta_label'] }}</a>
+                    </p>
+                @endif
                 @foreach ($page['sections'] as $section)
                     <section>
                         <h2>{{ $section['title'] }}</h2>
